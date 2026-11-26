@@ -28,13 +28,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .app-backdrop { min-height: 100vh; display: grid; place-items: center; padding: 18px; position: relative; overflow: hidden; }
 .app-shell { width: 390px; height: min(850px, calc(100dvh - 36px)); min-height: 680px; padding: 4px; background: linear-gradient(135deg, #f8fff8, #e0f0e2); border: 1px solid #a9d2ac; border-radius: 35px; position: relative; z-index: 1; box-shadow: 0 0 0 3px #ffffffd9, 0 19px 60px #001c0f80, 0 0 28px #79dd706b; }
 .main-panel { width: 100%; height: 100%; border-radius: 29px; overflow: hidden; background: linear-gradient(180deg, #fff 0%, #fbfffb 50%, #f6fcf6 100%); display: flex; flex-direction: column; position: relative; }
-.status-bar { height: 29px; flex: 0 0 29px; display: flex; justify-content: space-between; align-items: center; padding: 1px 18px 0; font-size: 11px; font-weight: 800; letter-spacing: -.3px; color: #101914; z-index: 2; }
-.status-icons { display: flex; align-items: center; gap: 5px; height: 12px; }
-.signal-bars { font-size: 10px; font-style: normal; letter-spacing: -1.6px; transform: rotate(0deg); }
-.wifi-mark { font-style: normal; font-size: 13px; font-weight: 900; transform: rotate(-45deg); }
-.battery-mark { width: 16px; height: 8px; border: 1.5px solid #15211a; border-radius: 2px; position: relative; }
-.battery-mark:before { content: ""; position: absolute; left: 2px; right: 3px; top: 1px; bottom: 1px; background: #15211a; border-radius: 1px; }
-.battery-mark:after { content: ""; position: absolute; right: -3px; top: 2px; width: 2px; height: 3px; background: #15211a; border-radius: 0 2px 2px 0; }
 .screen-topbar { height: 49px; min-height: 49px; display: grid; grid-template-columns: 35px 1fr 35px; align-items: center; padding: 0 13px; }
 .screen-topbar > a { display: inline-flex; color: #13231a; }
 .screen-topbar h1 { margin: 0; text-align: center; font-family: "Nunito Sans", "DM Sans", sans-serif; font-size: 18px; line-height: 1.1; font-weight: 900; letter-spacing: -.55px; white-space: nowrap; }
@@ -479,7 +472,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 @media (min-width: 1050px) {
   .app-shell { width: min(1050px, calc(100vw - 100px)); height: min(820px, calc(100dvh - 80px)); }
   .main-panel { overflow: hidden; }
-  .status-bar { padding-left: 24px; padding-right: 24px; }
   .screen-topbar { height: 50px; min-height: 50px; padding: 0 27px; }
   .screen-topbar h1 { font-size: 19px; }
   .page-content { padding: 16px 32px 26px; }

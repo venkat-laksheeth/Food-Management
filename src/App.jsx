@@ -120,7 +120,7 @@ function AppShell({ children }) {
   const path = location.pathname;
   const title = ({ "/": "Overview", "/monitor": "Live monitoring", "/prediction": "Food prediction", "/indicator": "Indicator check", "/alerts": "Alerts & voice", "/advisory": "AI advisory", "/history": "History & reports", "/reports": "History & reports", "/profile": "My profile" })[path] || "FoodMonitor";
   const isHome = path === "/";
-  return <div className="app-backdrop"><div className="decor-leaf decor-one" /><div className="decor-leaf decor-two" /><div className={`app-shell ${isHome ? "is-home" : "is-inner"}`}><main className="main-panel"><div className="status-bar"><span>9:41</span><span className="status-icons"><i className="signal-bars">▂▅▇</i><i className="wifi-mark">◔</i><i className="battery-mark" /></span></div>{!isHome && <header className="screen-topbar"><Link to="/" aria-label="Back to home"><Icon name="arrow" size={21} /></Link><h1>{title}</h1><span className="screen-spacer" /></header>}<div className="page-content">{children}</div>{isHome && <BottomNav activePath={path} />}</main></div></div>;
+  return <div className="app-backdrop"><div className="decor-leaf decor-one" /><div className="decor-leaf decor-two" /><div className={`app-shell ${isHome ? "is-home" : "is-inner"}`}><main className="main-panel">{!isHome && <header className="screen-topbar"><Link to="/" aria-label="Back to home"><Icon name="arrow" size={21} /></Link><h1>{title}</h1><span className="screen-spacer" /></header>}<div className="page-content">{children}</div>{isHome && <BottomNav activePath={path} />}</main></div></div>;
 }
 
 function Login({ onLogin }) {

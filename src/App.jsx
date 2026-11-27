@@ -34,6 +34,14 @@ function getFreshnessScore(readings) {
   return Math.max(0, Math.min(100, Math.round(score)));
 }
 function getFoodStatus(score) { return score >= 70 ? "Fresh" : score >= 45 ? "Use Soon" : "Spoiled"; }
+function getDisplayName(email) {
+  const name = email.split("@")[0]
+    .split(/[._-]+/)
+    .filter(Boolean)
+    .map(part => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+  return name || "User";
+}
 const navItems = [
   { to: "/", label: "Home", icon: "home" },
   { to: "/monitor", label: "Monitor", icon: "activity" },
@@ -141,7 +149,7 @@ function Login({ onLogin }) {
   return <main className="login-page"><div className="login-card"><div className="login-brand"><div className="login-brand-name"><div><img className="login-logo-leaf" src={logoLeafImage} alt="" /><strong>FoodMonitor</strong></div><span>Smart Food Freshness Monitoring</span></div></div><div className="login-illustration"><div className="illustration-glow" /><FoodBowl /><div className="shield-badge"><Icon name="check" size={22} /></div><img className="login-leaf-asset" src={leafDecorationImage} alt="" /></div>{usePin ? <div className="pin-login"><div className="login-welcome"><h1>Secure Access</h1><p>Sign in to your FoodMonitor account</p></div><form className="login-form" onSubmit={submit} noValidate><label>Email or User ID<div className="input-wrap"><span className="input-symbol">@</span><input type="email" placeholder="you@example.com" value={email} onChange={e => setEmail(e.target.value)} autoComplete="username" /></div></label><label>Password<div className="input-wrap"><span className="input-symbol password-symbol">●</span><input type={showPassword ? "text" : "password"} placeholder="Enter your password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" /><button className="password-toggle" type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Hide password" : "Show password"}><Icon name={showPassword ? "eyeOff" : "eye"} size={18} /></button></div></label><div className="form-options"><label className="remember-label"><input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)} />Remember me</label><button className="text-button" type="button" onClick={() => setError("Password reset is not configured in this demo.")}>Forgot Password?</button></div>{error && <div className="form-error" role="alert">{error}</div>}<button className="primary-button login-submit" type="submit">Login <span>→</span></button></form><button className="pin-alternative" type="button" onClick={() => setUsePin(false)}>← Back to fingerprint</button></div> : <div className="fingerprint-login"><h1>Secure Access</h1><p>Use your fingerprint to continue</p><div className="fingerprint-art"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14c-19 0-34 15-34 34m68 0c0-19-15-34-34-34M25 51c0-14 11-25 25-25s25 11 25 25c0 12-2 23-8 34M34 52c0-9 7-16 16-16s16 7 16 16c0 18-2 27-7 35M43 52c0-4 3-7 7-7s7 3 7 7c0 15-2 23-5 31M16 59c1 10 4 20 9 28m-1-41c2-13 13-23 26-23m34 24c0 8-1 16-3 23" /></svg></div><button className="primary-button fingerprint-button" type="button" onClick={() => setError("Biometric sign-in is not configured. Choose Use PIN Instead to sign in.")}>◎&nbsp; Scan Fingerprint</button><button className="pin-alternative" type="button" onClick={() => { setError(""); setUsePin(true); }}>▦&nbsp; Use PIN Instead</button>{error && <div className="form-error fingerprint-error" role="alert">{error}</div>}<div className="signup-line">New User? <button className="text-button" onClick={() => setError("Account registration is not configured yet.")}>Register</button></div></div>}<div className="login-foot"><LeafMark small /> Freshness is just a scan away</div></div></main>;
 }
 
-function Dashboard({ readings, mode, history, score }) {
+function Dashboard({ user, readings, mode, history, score }) {
   const shortcuts = [
     { to: "/monitor", icon: "activity", title: "Live Monitoring", text: "See your sensor readings", accent: "mint" },
     { to: "/prediction", icon: "sparkles", title: "Prediction", text: "Check freshness outlook", accent: "lilac" },
@@ -149,7 +157,8 @@ function Dashboard({ readings, mode, history, score }) {
     { to: "/history", icon: "clock", title: "Reports", text: "Review your food history", accent: "blue" },
     { to: "/advisory", icon: "sparkles", title: "AI Advisory", text: "Compare with references", accent: "mint" },
   ];
-  return <div className="dashboard-page"><div className="welcome-row"><div><div className="eyebrow">YOUR FOOD SAFETY ASSISTANT</div><h1>Hello, Venkat <span className="wave">👋</span></h1></div><Link aria-label="Notifications" className="icon-button notification-button" to="/alerts"><Icon name="bell" /><span className="notification-dot" /></Link></div>
+  const displayName = getDisplayName(user);
+  return <div className="dashboard-page"><div className="welcome-row"><div><div className="eyebrow">YOUR FOOD SAFETY ASSISTANT</div><h1>Hello, {displayName} <span className="wave">👋</span></h1></div><Link aria-label="Notifications" className="icon-button notification-button" to="/alerts"><Icon name="bell" /><span className="notification-dot" /></Link></div>
     <div className="dashboard-grid"><Card className="hero-card"><div className="hero-copy"><div className="hero-label"><span className="live-indicator" /> CURRENT FOOD STATUS</div><div className="hero-status-line"><h2>Rice + Chicken</h2><StatusPill status={getFoodStatus(score).toLowerCase().replace(" ", "-")}>{getFoodStatus(score)}</StatusPill></div><p className="hero-sub">Your meal's freshness, at a glance.</p><div className="hero-divider" /><div className="hero-stats"><div><span>Estimated usable time</span><strong>~2 days <small>6 hours</small></strong></div><div><span>Last checked</span><strong>Just now</strong></div></div><Link className="hero-link" to="/prediction">View freshness prediction <Icon name="chevron" size={15} /></Link></div><div className="hero-score"><FreshnessRing score={score} /><div className="score-caption">Freshness score</div></div><FoodBowl className="hero-food" /></Card>
     <Card className="quick-card"><SectionHeading eyebrow="YOUR KITCHEN" title="Quick access" /><div className="shortcut-grid">{shortcuts.map(item => <Link key={item.to} className="shortcut" to={item.to}><div className={`shortcut-icon ${item.accent}`}><Icon name={item.icon} size={20} /></div><div><strong>{item.title}</strong><span>{item.text}</span></div><Icon name="chevron" size={16} /></Link>)}</div></Card>
     <Card className="sensor-summary"><div className="sensor-summary-head"><div><div className="eyebrow">SENSOR SNAPSHOT</div><h2>Kitchen conditions</h2></div><span className={`mode-tag ${mode === "demo" ? "mode-demo" : "mode-live"}`}>{mode === "demo" ? "DEMO DATA" : "LIVE DATA"}</span></div><div className="sensor-mini-grid">{[["Temperature", `${readings.temperature}°`, "sun"], ["Humidity", `${readings.humidity}%`, "cloud"], ["Gas · VOC/NH₃", `${readings.gas} ppm`, "activity"], ["Moisture", `${readings.moisture}%`, "droplet"]].map(([label, value, icon]) => <div key={label} className="sensor-mini"><span className="sensor-mini-icon"><Icon name={icon} size={17} /></span><span>{label}</span><strong>{value}</strong></div>)}</div><Link className="subtle-link" to="/monitor">See all readings <Icon name="chevron" size={15} /></Link></Card>
@@ -310,16 +319,20 @@ function HistoryRow({ item }) {
 }
 
 function Profile({ user, logout }) {
-  return <div className="content-page"><SectionHeading eyebrow="YOUR ACCOUNT" title="My profile" /><Card className="profile-card"><div className="profile-avatar">V</div><h2>Venkat</h2><p>{user || "venkat@example.com"}</p><div className="profile-divider" /><div className="profile-info"><span>Account type</span><strong>Home kitchen</strong></div><div className="profile-info"><span>Monitoring setup</span><strong>{firebaseConfigured ? "Firebase configured" : "Demo mode · no hardware connected"}</strong></div><button className="outline-button" onClick={logout}>Sign out</button></Card></div>;
+  const displayName = getDisplayName(user);
+  return <div className="content-page"><SectionHeading eyebrow="YOUR ACCOUNT" title="My profile" /><Card className="profile-card"><div className="profile-avatar">{displayName.charAt(0)}</div><h2>{displayName}</h2><p>{user}</p><div className="profile-divider" /><div className="profile-info"><span>Account type</span><strong>Home kitchen</strong></div><div className="profile-info"><span>Monitoring setup</span><strong>{firebaseConfigured ? "Firebase configured" : "Demo mode · no hardware connected"}</strong></div><button className="outline-button" onClick={logout}>Sign out</button></Card></div>;
 }
 
 function ProtectedRoutes({ user, readings, mode, error, history, addSession, logout }) {
   const score = getFreshnessScore(readings);
-  return <AppShell><Routes><Route path="/" element={<Dashboard readings={readings} mode={mode} history={history} score={score} />} /><Route path="/monitor" element={<Monitor readings={readings} mode={mode} error={error} />} /><Route path="/prediction" element={<Prediction score={score} />} /><Route path="/indicator" element={<IndicatorCheck />} /><Route path="/alerts" element={<Alerts />} /><Route path="/advisory" element={<Advisory readings={readings} />} /><Route path="/history" element={<History history={history} addSession={addSession} />} /><Route path="/reports" element={<History history={history} addSession={addSession} />} /><Route path="/profile" element={<Profile user={user} logout={logout} />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes></AppShell>;
+  return <AppShell><Routes><Route path="/" element={<Dashboard user={user} readings={readings} mode={mode} history={history} score={score} />} /><Route path="/monitor" element={<Monitor readings={readings} mode={mode} error={error} />} /><Route path="/prediction" element={<Prediction score={score} />} /><Route path="/indicator" element={<IndicatorCheck />} /><Route path="/alerts" element={<Alerts />} /><Route path="/advisory" element={<Advisory readings={readings} />} /><Route path="/history" element={<History history={history} addSession={addSession} />} /><Route path="/reports" element={<History history={history} addSession={addSession} />} /><Route path="/profile" element={<Profile user={user} logout={logout} />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes></AppShell>;
 }
 
 export default function App() {
-  const [user, setUser] = useState("");
+  const [user, setUser] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("foodmonitor-user") || "null")?.email || ""; }
+    catch { return ""; }
+  });
   const [readings, setReadings] = useState(demoReadings);
   const [mode, setMode] = useState("demo");
   const [error, setError] = useState("");

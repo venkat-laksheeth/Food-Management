@@ -319,10 +319,7 @@ function ProtectedRoutes({ user, readings, mode, error, history, addSession, log
 }
 
 export default function App() {
-  const [user, setUser] = useState(() => {
-    try { return JSON.parse(localStorage.getItem("foodmonitor-user") || "null")?.email || ""; }
-    catch { return ""; }
-  });
+  const [user, setUser] = useState("");
   const [readings, setReadings] = useState(demoReadings);
   const [mode, setMode] = useState("demo");
   const [error, setError] = useState("");

@@ -532,3 +532,59 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 @media (prefers-reduced-motion: reduce) {
   *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Neutral white app theme */
+:root,
+body,
+.app-backdrop,
+.login-page {
+  background: #fff;
+}
+
+.app-shell {
+  padding: 4px;
+  border-color: #e4e4e4;
+  background: #fff;
+  box-shadow: 0 0 0 1px #e7e7e7, 0 19px 60px #0000001f;
+}
+
+.main-panel,
+.login-card,
+.card,
+.metric-card,
+.sensor-mini,
+.bottom-nav {
+  background: #fff;
+}
+
+.login-card {
+  border: 1px solid #e4e4e4;
+  box-shadow: 0 12px 36px #00000018;
+}
+
+.hero-card {
+  background: #fff;
+}
+
+.illustration-glow,
+.history-leaves {
+  background: #fff;
+}
+
+.decor-leaf,
+.login-page:before,
+.login-page:after,
+.login-leaf-asset,
+.history-leaves {
+  display: none;
+}
+
+.card,
+.metric-card,
+.sensor-mini,
+.login-card,
+.app-shell,
+.screen-topbar,
+.bottom-nav {
+  border-color: #e6e6e6;
+}
